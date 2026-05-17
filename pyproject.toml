@@ -1,0 +1,7 @@
+[project]
+name = "panoptes"
+version = "0.1.0"
+description = "A context-aware, privacy-first memory assistant for macOS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
