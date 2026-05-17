@@ -71,12 +71,3 @@ _Avoid_: fact, profile, preference.
 > **Dev:** "When the user asks 'what was that error,' what do we search over?"
 > **Domain expert:** "**Snapshots**. We find the focused-window **Snapshot**
 > whose content best matches, and show which app and time it came from."
-
-## Flagged ambiguities
-
-- "Snapshot" previously meant one OCR blob per monitor; resolved — a Snapshot is
-  now per focused window.
-- Decomposing a Snapshot into semantic regions ("Component") was considered and
-  deferred — a Snapshot is currently captured and embedded whole.
-- The project is called "Panoptes" in the README but "mini-bird" in the code
-  and `pyproject.toml` — resolved: the name is **Panoptes**.
