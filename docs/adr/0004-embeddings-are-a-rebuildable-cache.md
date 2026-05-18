@@ -12,9 +12,13 @@ and as the context handed to the LLM — so reversibility costs no extra storage
 - Snapshot text, metadata, and Focus Sessions live in **stable tables that are
   never dropped**.
 - Embedding vectors live in a **separate `sqlite-vec` table keyed by Snapshot
-  ID** — it can be dropped and rebuilt independently.
+  or Conversation Message ID** — it can be dropped and rebuilt independently.
 - A settings row records the **embedding model (name + version)** that produced
   the current vectors, so a model/vector mismatch is detectable.
+
+The same rebuildable-cache property applies to **Conversation Messages**, which
+are also embedded and searchable as a distinct corpus: their text is the durable
+record and their vectors are derived. Re-indexing covers both corpora.
 
 ## Re-indexing pipeline
 
@@ -23,8 +27,8 @@ To switch embedding models:
 1. Install the new model and update the "current embedding model" setting.
 2. Drop the `sqlite-vec` vector table (vector dimension typically changes, so it
    is rebuilt, not edited in place).
-3. Re-embed every stored Snapshot's text with the new model and write the new
-   vectors.
+3. Re-embed every stored Snapshot and Conversation Message with the new model
+   and write the new vectors.
 4. Run as a one-time background job — roughly 15–25 minutes per 30 days of
    captured data. Semantic search is degraded until it completes; keyword search
    is unaffected.

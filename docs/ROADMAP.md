@@ -33,6 +33,12 @@ see the referenced grilling question.
   fact has gone stale, instead of explicit-only. MVP supports only
   user-stated/user-managed notes. (Q23/Q24)
 
+- **Embedding-model switching & re-indexing** — the MVP assumes a single, fixed
+  embedding model for the database's lifetime. ADR 0004 still designs the vectors
+  as a rebuildable cache and the settings row still records the model id, but the
+  re-index pipeline and the startup model/vector mismatch handling are not built.
+  Until then, changing the embedding model is unsupported.
+
 - **Browser URL capture** — capture the active tab's URL (per-browser
   AppleScript, or a browser extension) to enable true URL-based Deny-list rules
   and to enrich browser Snapshots with URL metadata for retrieval and

@@ -1,0 +1,25 @@
+# Panoptes configuration — read-only commented defaults.
+#
+# User overrides are stored in the database `settings` row, not here.
+# Secrets (e.g. the Brave Search API key) belong in .env, never in this file.
+
+# Path to the single SQLite database (ADR 0003).
+database_path: panoptes.db
+
+# Local Ollama inference server.
+ollama:
+  host: http://localhost:11434
+  llm_model: qwen2.5:14b
+  embedding_model: nomic-embed-text
+
+# Capture loop.
+capture:
+  # Seconds between content-sampling ticks within a Focus Session.
+  poll_interval_seconds: 60
+  # Maximum dHash Hamming distance for a frame to count as a near-duplicate.
+  # Deliberately conservative: a false duplicate loses data, a false
+  # non-duplicate only costs a little storage.
+  dedup_max_hamming_distance: 2
+
+# Local BGE reranker model.
+reranker_model: BAAI/bge-reranker-v2-m3

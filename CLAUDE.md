@@ -25,8 +25,8 @@ Design complete; implementation not started. Throwaway prototype code lives in
   user. See ADR 0002.
 - **Single SQLite database** via `sqlite-vec` — vectors + FTS5 keyword index +
   metadata + Conversations + Focus Sessions in one file. See ADR 0003.
-- **Ports & adapters** for storage, inference, OCR, embedding, and web search —
-  local default, swappable. See ADR 0002.
+- **Ports & adapters** for storage, inference, OCR, embedding, reranking, and
+  web search — local default, swappable. See ADR 0002.
 - **Single-process MVP**; capture runs as a *separable* background task so it
   can be split into its own daemon later. See ADR 0005.
 - **Local-first routing** — answer from the user's history first; escalate to

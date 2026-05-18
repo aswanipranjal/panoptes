@@ -1,9 +1,10 @@
 # Local-first routing with web escalation
 
-Panoptes routes each question by always running the **local query first**
-(recall over captured Snapshots, or analytics over Focus Sessions), then letting
-the LLM decide — with the retrieved context already in front of it — whether to
-answer directly or escalate to a web search.
+Panoptes routes each question by always running a **local query first** — recall
+over the user's captured history — then letting the LLM decide, with the
+retrieved context already in front of it, whether that local result is enough or
+the question needs more. The concrete post-recall flow — Focus Session
+analytics, web escalation, and the bounds on both — is specified in ADR 0006.
 
 We chose this over classifying intent upfront because routing quality depends on
 the **local LLM**, and judging "is this retrieved context sufficient?" *after*
